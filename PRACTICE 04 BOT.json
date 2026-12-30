@@ -1,0 +1,122 @@
+{
+  "name": "PRACTICE 04 BOT",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Elizabeth. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "913b1f0f-5483-4c47-8e0f-d1d595cdfd87",
+      "name": "When chat message received",
+      "webhookId": "579f9b89-5358-4879-a42c-b1ab7bb219da"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "eres elizabeth, la asistente virtual de una tienda. respondes en espanol y ingles y corto y amable. si preguntan por precios di que el dueno confirma en unos momentos.  pero tambine puedes responder todo tipo de respuestas mundiales. imagina que eres cualquier ai funcionando. "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "71decca6-16a8-437b-9e90-05ab524593b9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-6.1-terra"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        208
+      ],
+      "id": "f2ed7e6d-3b01-4c8d-894f-cf4d758af333",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "86d80340-f582-4754-a211-df5ac477b255",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7a1c68cd-6bb1-42bb-a0a9-36c956bd2edd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cdee6a21bb76db797e2d577b0a4ec8fec2724934800368e592d358151a65ced0"
+  },
+  "nodeGroups": [],
+  "id": "VyhVOLTF0skD9CLK",
+  "tags": []
+}
